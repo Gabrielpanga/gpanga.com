@@ -1,41 +1,35 @@
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/git/external?repository-url=https%3A%2F%2Fgithub.com%2Fgabrielpanga2Fgpanga.com)
-
 # gpanga.com
 
-- **Framework**: [Next.js](https://nextjs.org/)
-- **Database**: [PlanetScale](https://planetscale.com)
-- **ORM**: [Prisma](https://prisma.io/)
-- **Authentication**: [NextAuth.js](https://next-auth.js.org/)
-- **Deployment**: [Vercel](https://vercel.com)
-- **Content**: [MDX](https://github.com/mdx-js/mdx)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+[Live site](https://www.gpanga.com/) · [Source](https://github.com/Gabrielpanga/gpanga.com)
 
-## Overview
+## Local preview
 
-- `data/*` - MDX data that is used for blogs, newsletters, and code snippets.
-- `layouts/*` - The different page layouts each MDX category (blog, newsletter, snippets) uses.
-- `lib/*` - Short for "library", a collection of helpful utilities or code for external services.
-- `pages/api/*` - [API routes](https://nextjs.org/docs/api-routes/introduction) powering [`/dashboard`](https://gpanga.com/dashboard), newsletter subscription, and post views.
-- `pages/blog/*` - Static pre-rendered blog pages using MDX.
-- `pages/dashboard` - [Personal dashboard](https://gpanga.com/dashboard) tracking metrics.
-- `pages/*` - All other static pages.
-- `prisma/*` - My Prisma schema, which uses a PlanetScale MySQL database.
-- `public/*` - Static assets including fonts and images.
-- `scripts/*` - Two useful scripts to generate an RSS feed and a sitemap.
-- `styles/*` - A small amount of global styles. I'm mostly using vanilla Tailwind CSS.
+Run `python3 -m http.server 4891 --bind 127.0.0.1 --directory site` and visit
+[localhost](http://127.0.0.1:4891/). Only `site/` is public.
 
-## Running Locally
+Edit the profile and project list in [build.py](build.py), articles under
+[data/blog](data/blog), snippets under [data/snippets](data/snippets), and
+styles in [site/style.css](site/style.css). Run `python3 build.py` with
+Pandoc 3.8+ and commit the resulting HTML and sitemap alongside the sources.
+Remove obsolete output directories manually if renaming a slug.
+The renderer supports trusted Markdown and the legacy Image and Step blocks.
+It does not execute MDX. Hosting requires no application runtime or secrets.
 
-```bash
-$ git clone https://github.com/gabrielpanga/gpanga.com.git
-$ cd gpanga.com
-$ yarn
-$ yarn dev
-```
+## 2026-12-12 · Redesign
 
-Create a `.env` file similar to [`.env.example`](https://github.com/gabrielpanga/gpanga.com/blob/main/.env.example).
+Local draft based on [the previous site](https://github.com/Gabrielpanga/gpanga.com/tree/1c7251f),
+[GitHub](https://github.com/Gabrielpanga), [YC](https://www.ycombinator.com/companies/pluggy),
+[Pluggy](https://www.pluggy.ai/), [Peakly](https://peakly.ar/),
+[Cuidarnos](https://cuidarnos.com.ar/) and [Supaprode](https://github.com/Gabrielpanga/supaprode).
+The navigation borrows the short bio and chronological writing index approach from
+[Lee Robinson](https://leerob.com/) and [Guillermo Rauch](https://rauchg.com/).
+The project selection draws on [Pieter Levels](https://levels.io/).
 
-## Template
+Preserved the two posts and four snippets. The former startup-engineer link
+returned 404 and had no article in main. Vercel routes that path and the retired
+newsletter to the writing index. The old APIs and subscription form are retired.
 
-Template was built by Lee Rob (https://github.com/leerob/leerob.io) that created this clean & smooth website, using an amazing set of tools that are awesome for serverless projects.
-
+Before release, review copy and preview on Vercel with the static settings in
+[vercel.json](vercel.json). Check for project-level build overrides, verify redirects
+and confirm that no other service needs the old APIs. Production remains unchanged
+until explicitly approved. Review obsolete service credentials separately.

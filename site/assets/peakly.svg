@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -20 113 113">
+  <style>
+    .p1{fill:hsl(160 50.7% 28.6%)}.p2{fill:hsl(166 63.9% 14.1%)}.p3{fill:hsl(158 47% 32.5%)}
+    .p4{fill:hsl(161 54.9% 20%)}.p5{fill:hsl(161 56.2% 26.9%)}.p6{fill:hsl(165 47.6% 8.2%)}
+    @media (prefers-color-scheme: dark){
+      .p1{fill:hsl(157 46.8% 46.5%)}.p2{fill:hsl(161 54.7% 29.4%)}.p3{fill:hsl(156 44.1% 51.6%)}
+      .p4{fill:hsl(159 51.2% 33.7%)}.p5{fill:hsl(157 49.1% 43.1%)}.p6{fill:hsl(161 54.7% 29.4%)}
+    }
+  </style>
+  <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="105" height="73">
+    <rect width="105" height="73" fill="#fff"/>
+    <polygon points="27,73 54,28 56,37 41,73" fill="#000"/>
+  </mask>
+  <g mask="url(#m)">
+    <polygon class="p1" points="18,73 54,0 54,73"/>
+    <polygon class="p2" points="54,0 95,73 54,73"/>
+    <polygon class="p3" points="0,73 31,24 22,73"/>
+    <polygon class="p4" points="31,24 54,73 22,73"/>
+    <polygon class="p5" points="53,73 79,27 79,73"/>
+    <polygon class="p6" points="79,27 105,73 79,73"/>
+  </g>
+</svg>

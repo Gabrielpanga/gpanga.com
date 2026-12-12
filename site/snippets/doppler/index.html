@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Actions · Gabriel Pan Gantes</title>
+<meta name="description" content="Action to deploy from Doppler Environment secrets">
+<link rel="canonical" href="https://www.gpanga.com/snippets/doppler/">
+<meta property="og:title" content="GitHub Actions · Gabriel Pan Gantes">
+<meta property="og:description" content="Action to deploy from Doppler Environment secrets">
+<meta property="og:url" content="https://www.gpanga.com/snippets/doppler/">
+<meta property="og:image" content="https://www.gpanga.com/assets/dusk.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/gabriel.png">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/clock.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap">
+<a class="brand" aria-label="Gabriel Pan Gantes home" href="/"><img src="/assets/gabriel.png" alt="" width="36" height="36">gpanga</a>
+<a href="/#projects">Projects</a><a href="/#writing">Writing</a><a href="/snippets/">Snippets</a>
+</nav></header>
+<main id="main"><article><a href="/snippets/">← Snippets</a><h1>GitHub Actions</h1><aside>Archive · Code snippet · Examples reflect the tools available when written.</aside><pre class="yml"><code>- uses: dopplerhq/cli-action@v1
+- name: Login in Doppler
+  run: |
+    doppler secrets download --no-file --format=docker &gt;&gt; $GITHUB_ENV;
+  env:
+    DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN_DEV }}</code></pre>
+<h2 id="intro">Intro</h2>
+<p>If you are using <a href="https://doppler.com/">Doppler</a> you can
+easily manage in a single place your environments and secrets. Not only
+for running your application but also from where developers will recover
+their environment configurations from a centralized source of truth.</p>
+<h2 id="usage">Usage</h2>
+<p>Even though doppler provide different environments there isn't an
+easy way to replicate that through GitHub to deploy the application into
+each stage (dev/prod). Doppler only configures this as <em>Repository
+Secrets</em> and <a
+href="https://docs.doppler.com/docs/enclave-github-actions">there is no
+coverage</a> for it right now.</p>
+<p>The easiest way is to configure an access token per environment and
+use it to deploy the application, recovering all the secrets while
+executing the action and making them available at the Action's env
+variable.</p>
+<p>Then you can easily use it to configure whatever you need in your
+application.</p>
+<pre class="yml"><code>- name: Configure AWS credentials
+  uses: aws-actions/configure-aws-credentials@v1
+  with:
+    aws-access-key-id: ${{ env.AWS_ACCESS_KEY_ID }}
+    aws-secret-access-key: ${{ env.AWS_SECRET_ACCESS_KEY }}</code></pre></article></main>
+<footer class="wrap"><span>© Gabriel Pan Gantes</span><a href="https://www.linkedin.com/in/gabrielpangantes">Get in touch ↗</a></footer>
+</body></html>

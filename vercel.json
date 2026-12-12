@@ -1,24 +1,18 @@
 {
-  "cleanUrls": true,
-  "headers": [
-    {
-      "source": "/fonts/ibm-plex-sans-var.woff2",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/fonts/ibm-plex-sans-var-italic.woff2",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    }
+  "framework": null,
+  "outputDirectory": "site",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/about/", "destination": "/", "permanent": true },
+    { "source": "/blog/startup-engineer/", "destination": "/blog/", "permanent": false },
+    { "source": "/newsletter/", "destination": "/blog/", "permanent": false }
   ],
-  "redirects": []
+  "headers": [{
+    "source": "/(.*)",
+    "headers": [
+      {"key":"Content-Security-Policy","value":"default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"},
+      {"key":"X-Content-Type-Options","value":"nosniff"},
+      {"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}
+    ]
+  }]
 }

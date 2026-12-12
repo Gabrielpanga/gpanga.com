@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to create your company&#x27;s second brain using supabase&#x27;s pgvector? · Gabriel Pan Gantes</title>
+<meta name="description" content="Create a your team&#x27;s second brain using Supabase&#x27;s Vector and Open AI. Chat with it directly from slack or discord, and get answers for your questions using the tools you already use.">
+<link rel="canonical" href="https://www.gpanga.com/blog/supabase-openai-second-brain/">
+<meta property="og:title" content="How to create your company&#x27;s second brain using supabase&#x27;s pgvector? · Gabriel Pan Gantes">
+<meta property="og:description" content="Create a your team&#x27;s second brain using Supabase&#x27;s Vector and Open AI. Chat with it directly from slack or discord, and get answers for your questions using the tools you already use.">
+<meta property="og:url" content="https://www.gpanga.com/blog/supabase-openai-second-brain/">
+<meta property="og:image" content="https://www.gpanga.com/assets/dusk.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/gabriel.png">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/clock.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap">
+<a class="brand" aria-label="Gabriel Pan Gantes home" href="/"><img src="/assets/gabriel.png" alt="" width="36" height="36">gpanga</a>
+<a href="/#projects">Projects</a><a href="/#writing">Writing</a><a href="/snippets/">Snippets</a>
+</nav></header>
+<main id="main"><article><a href="/blog/">← Writing</a><h1>How to create your company&#x27;s second brain using supabase&#x27;s pgvector?</h1><aside>Archive · 2023-10-10 · Examples reflect the tools available when written.</aside><p>Every company while attending their customers with problems and
+doubts, it requires to have <strong>all the knowledge spread across
+their support &amp; customer success teams</strong>. Even if the
+information is available on <strong>multiple resources</strong>, users
+are not always able to access or get answers for simple questions.</p>
+<p>Customers require an <strong>expert response for their inquiries that
+can involve any topic</strong> of the company's product, pulling
+knowledge from all the tools that the team uses everyday, giving enough
+context power generative AI tools.</p>
+<h2 id="introduction"><strong>Introduction</strong></h2>
+<p>Using Supabase, an open-source alternative for Firebase providing
+Postgres database with vector storage, authentication and Rest API. It's
+a great alternative not only for Firebase, but for kicking up projects
+that uses Postgres databases and want to skip the backend setup without
+having to worry about infrastructure. Learn more about them in their <a
+href="https://supabase.com/docs">documentation</a>.</p>
+<p>They already provide a huge amount of starters, solutions and
+documentation, to kick off any project related to building apps for
+search, clustering, recommendations, anomaly detection, or any
+generative AI solutions empowered by their <a
+href="https://supabase.com/vector">Supabase Vector</a>, and supports
+integrations like <a
+href="https://supabase.com/blog/hugging-face-supabase">Hugging
+Face</a>.</p>
+<h2 id="solution">Solution</h2>
+<p>Creating a teams second brain represents a big effort, data is
+scattered across multiple platforms like Linear, Notion, slack,
+Statuspage, Readme.com, blogs, etc, and requires active maintenance. The
+idea of this project was to create a second brain that automatically
+pulls information from your team's sources, using <strong>Supabase's
+Vector</strong> store embeddings for internal and external future
+searches. Creating company-specific responses that can solve any doubt
+through a chat interface or directly from the team's communication tools
+like slack/discord.</p>
+<h3 id="getting-started">Getting Started</h3>
+<p>Starting from this <a
+href="https://github.com/Gabrielpanga/nextjs-openai-doc-search">template</a>,
+forked from the original by the Supabase team, I launched a search for
+markdown documents in a few seconds.</p>
+<p>This project is already connected to Open AI for two reasons.</p>
+<ol type="1">
+<li><strong>Build Time</strong>: When building will generate embeddings
+using OpenAI API, and store those embedding on <em>supabase vector</em>,
+for future searches.</li>
+<li><strong>Query Time</strong>: When a new query request is triggered,
+it will look up content by similarity on your vector storage and give
+enough context to OpenAI <code>gpt-3.5-turbo</code> model to generate a
+response of that search.</li>
+</ol>
+<p>So <em>supabase</em> already provided a chatbot for all your markdown
+files, it will just require you to sync it with this project and that
+would be all!</p>
+<p>The only problem with this solution is that requires <strong>active
+maintenance and another source of documentation that can be
+outdated</strong>. We want to connect all the team knowledge tools and
+automatically sync it to this second brain. Also, we want to make it
+available for all team members and outsiders, to chat with it directly
+from the tools we use daily.</p>
+<h3 id="pulling-information-from-all-sources"><strong>Pulling
+information from all sources</strong></h3>
+<p>Not all teams store their documentation in <em>github</em> markdown
+files, but in fact they could easily be exported as such.</p>
+<p>Connecting to a source is just as easy as extending the
+<code>BaseEmbeddingSource</code> class that will explain the type of
+document that its being generated, and how to <code>load</code> and to
+<code>recover</code> all those documents contents as well.</p>
+<pre class="jsx"><code>export abstract class BaseEmbeddingSource {
+  checksum?: string
+  meta?: Meta
+  sections?: Section[]
+  type?: string
+
+  constructor(public source: string, public path: string, public parentPath?: string) {}
+
+  abstract load(): Promise&lt;{
+    checksum: string
+    meta?: Meta
+    sections: Section[]
+  }&gt;
+
+  abstract getAll(): Promise&lt;BaseEmbeddingSource[]&gt;
+}</code></pre>
+<p>In this case, connecting to <a
+href="http://Readme.com">Readme.com</a> allowed my team at <a
+href="https://www.pluggy.ai">Pluggy</a> to access the information of our
+API Documentation, API Definitions, Changelog and all our Guides that
+help our customers understand how to use and consume our Data API.
+Mapping each type of document from Readme's API to markdown files ready
+for import.</p>
+<pre class="jsx"><code>static async getAll(): Promise&lt;ReadmeComEmbeddingSource[]&gt; {
+    const readmeComApi = new ReadmeComApi()
+    const [changelogs, parentPages] = await Promise.all([
+      readmeComApi.getChangelogs(),
+      readmeComApi.getAllPages(),
+    ])
+    return [
+      ...changelogs.map(
+        (changelog) =&gt;
+          new ReadmeComEmbeddingSource(
+            &#39;readme.com&#39;,
+            changelog.body,
+            `changelog/${changelog.slug}`,
+            &#39;changelog&#39;
+          )
+      ),
+      ...parentPages
+        .map((parentPage) =&gt; {
+          return parentPage.docs
+            .filter((doc) =&gt; !!doc.body)
+            .map(
+              (doc) =&gt;
+                new ReadmeComEmbeddingSource(
+                  &#39;readme.com&#39;,
+                  doc.body || &#39;&#39;,
+                  `docs/${parentPage.slug}/${doc.slug}`,
+                  `docs/${parentPage.slug}`
+                )
+            )
+        })
+        .flat(1),
+    ]
+}</code></pre>
+<p>When implementing the <code>EmbeddingSources</code> , the markdown
+(mdx) content can also be generated and prepared for OpenAI context,
+allowing to create knowledge from structured data. ie. recovering a <a
+href="http://Statuspage.com">Statuspage.com</a> incident and formatting
+it as a markdown context file.</p>
+<pre class="jsx"><code>async load() {
+        /**
+            Incident json example
+            {
+                &quot;name&quot;: &quot;Nubank connection it&#39;s currently in maintainance&quot;,
+                &quot;status&quot;: &quot;Investigating&quot;,
+                &quot;components&quot;: [{ &quot;name&quot;: &quot;Nubank Retail&quot; }],
+                &quot;updates&quot;: [{
+                    &quot;created_at&quot;: &quot;2023-09-01T12:00:00.000Z&quot;,
+                    &quot;body&quot;: &quot;The team its investigating the issue with the connector of nubank&quot;
+                }]
+            }
+        */
+        const { name, components, incident_updates, status } = this.incident
+    const contents = `# ${name}
+        There is an incident affecting ${components.length} components.
+        Which are:
+        ${components.map((component) =&gt; `- ${component.name}`).join(&#39;\n&#39;)}
+        The status is ${status}.
+        ${incident_updates
+          .map(
+            (update) =&gt; ` - ${update.created_at} ${update.body}`
+          )
+          .join(&#39;\n&#39;)}
+      `
+}</code></pre>
+<h3 id="result">Result</h3>
+<p>After all integrations are created and configured, the vector storage
+is filled with the content from the setup integrations. Syncing on every
+deploy/build that generates the embeddings, but can easily be executed
+on a daily basis using other tools like <a
+href="https://upstash.com/docs/qstash/features/schedules">Upstash</a>.</p>
+<p>The documents are processed on pages, with checksums to avoid
+refreshing the data and regenerating embeddings on each run. Each page
+contains multiple sections that are stored in small pieces to get
+accurate content without too many tokens.</p>
+<p><img src="/static/images/supabase-openai-second-brain/table.png"
+alt="Import result" /></p>
+<p>This can already be used through the built-in interface, to get
+responses for team's questions,</p>
+<p><img src="/static/images/supabase-openai-second-brain/web.png"
+alt="Reviewing template" /></p>
+<p>Since this project provides an endpoint for vector searches it can
+easily be connected to incoming Slack messages from team members or your
+users.</p>
+<p>I've created a handler for <em>Slack</em> that you can connect using
+<em><a href="https://api.slack.com/interactivity/slash-commands">Slash
+Commands</a></em> to the deployed project url
+<code>https://your-project.com/api/slack/bot</code></p>
+<p>As an example, I connected this chatbot (a wise owl called
+“<em>Morai</em>”), that will help the team with their questions using
+slack commands like <code>/morai ask What is a connector?</code></p>
+<p><img src="/static/images/supabase-openai-second-brain/chat.png"
+alt="Chatting with the bot" /></p>
+<h3 id="closing-thoughts">Closing thoughts</h3>
+<p>The motivation of this post was to expose the idea of creating a
+<strong>Team's Second Brain</strong> plugged into the tools that are
+used on a daily basis, and synchronised automatically to pull the most
+updated context. Using <em>Supabase Vector</em> to store embeddings
+makes it simple for any developer team or startup to create their own
+instance and connect their modules.</p>
+<p>If you liked this project, <strong>please star the <a
+href="https://github.com/Gabrielpanga/nextjs-openai-doc-search">repository</a></strong>
+and if there is any integration that you would like to see feel
+<strong>free to create an issue</strong> or just do it.</p>
+<p>I will actively maintain this project since we are already using it
+at my company!</p></article></main>
+<footer class="wrap"><span>© Gabriel Pan Gantes</span><a href="https://www.linkedin.com/in/gabrielpangantes">Get in touch ↗</a></footer>
+</body></html>
