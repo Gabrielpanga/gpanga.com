@@ -17,7 +17,7 @@ It does not execute MDX. Hosting requires no application runtime or secrets.
 
 ## 2026-12-12 · Redesign
 
-Local draft based on [the previous site](https://github.com/Gabrielpanga/gpanga.com/tree/1c7251f),
+Based on [the previous site](https://github.com/Gabrielpanga/gpanga.com/tree/1c7251f),
 [GitHub](https://github.com/Gabrielpanga), [YC](https://www.ycombinator.com/companies/pluggy),
 [Pluggy](https://www.pluggy.ai/), [Peakly](https://peakly.ar/),
 [Cuidarnos](https://cuidarnos.com.ar/) and [Supaprode](https://github.com/Gabrielpanga/supaprode).
@@ -29,7 +29,8 @@ Preserved the two posts and four snippets. The former startup-engineer link
 returned 404 and had no article in main. Vercel routes that path and the retired
 newsletter to the writing index. The old APIs and subscription form are retired.
 
-Before release, review copy and preview on Vercel with the static settings in
-[vercel.json](vercel.json). Check for project-level build overrides, verify redirects
-and confirm that no other service needs the old APIs. Production remains unchanged
-until explicitly approved. Review obsolete service credentials separately.
+## Deployment
+
+Vercel serves the static output configured in [vercel.json](vercel.json) from
+the production branch `main`. After a release, check both domains and test the
+profile, the story button, project previews, writing and snippets.

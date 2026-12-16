@@ -7,8 +7,8 @@ const media = matchMedia("(prefers-reduced-motion: reduce)");
 const { sin, cos, PI } = Math,
   T = PI * 2;
 const colors = [
-  [174, 151, 255],
-  [255, 89, 118],
+  [225, 194, 117],
+  [255, 163, 144],
   [107, 215, 175],
   [255, 147, 85],
   [241, 225, 190],
@@ -34,7 +34,7 @@ for (let i = 0; i < 168; i++) {
     const v = (j * T) / 28,
       u = t * 2,
       s = i < 84 ? -1 : 1;
-    const radius = 0.92 + 0.17 * cos(v) + 0.065 * sin(5 * t + v),
+    const radius = 0.92 + 0.17 * cos(v) + 0.055 * sin(16 * t + v),
       halo = [
         radius * cos(t),
         radius * sin(t),
@@ -213,7 +213,7 @@ function showPanel(id) {
 }
 function syncPanel() {
   const id = location.hash.slice(1);
-  showPanel(["writing", "snippets"].includes(id) ? id : "projects");
+  showPanel(["projects", "writing", "snippets"].includes(id) ? id : "about");
 }
 tabs.forEach(
   (tab) =>
@@ -228,3 +228,28 @@ syncPanel();
 for (const item of document.querySelectorAll(".controls,.tabs,#shape"))
   item.hidden = false;
 setPause(stopped);
+
+const stories = [...document.querySelectorAll("#story p")];
+const shuffle = $("#shuffle");
+let storyIndex = 0;
+shuffle.hidden = false;
+shuffle.onclick = () => {
+  stories[storyIndex].hidden = true;
+  storyIndex = (storyIndex + 1) % stories.length;
+  stories[storyIndex].hidden = false;
+  if (!stopped) {
+    shuffle
+      .querySelector("svg")
+      .animate(
+        [{ transform: "rotate(-12deg)" }, { transform: "rotate(348deg)" }],
+        { duration: 460, easing: "ease-out" },
+      );
+    stories[storyIndex].animate(
+      [
+        { opacity: 0, transform: "translateY(5px)" },
+        { opacity: 1, transform: "translateY(0)" },
+      ],
+      { duration: 300 },
+    );
+  }
+};

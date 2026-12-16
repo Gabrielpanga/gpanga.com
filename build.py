@@ -8,7 +8,7 @@ from pathlib import Path
 root = Path("site")
 base = "https://www.gpanga.com"
 name = "Gabriel Pan Gantes"
-bio = "Co-founder and CTO at Pluggy (YC S21). I build financial tools for Brazil and Argentina."
+bio = "Gabriel Pan Gantes, software engineer from Buenos Aires and co-founder and CTO of Pluggy. Projects, writing and code."
 urls = []
 
 
@@ -35,9 +35,9 @@ def page(path, title, body, description=bio, home=False):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{base}/assets/portrait.png">
+<meta property="og:image" content="{base}/assets/engraving.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/portrait.png">
+<link rel="icon" href="/assets/engraving.png">
 <link rel="stylesheet" href="/style.css">
 <script defer src="/clock.js"></script>
 </head>
@@ -55,14 +55,26 @@ def page(path, title, body, description=bio, home=False):
 hero = """<script defer src="/motion.js"></script>
 <div class="intro">
 <div class="copy"><h1>Gabriel<br>Pan <i>Gantes</i></h1>
-<p>I co-founded <a href="https://www.pluggy.ai/">Pluggy</a> (YC&nbsp;S21). <br>As CTO, I lead product and engineering.</p></div>
+<p>Software engineer from Buenos Aires.<br> Co-founder &amp; CTO at <a href="https://www.pluggy.ai/">Pluggy</a> (<a href="https://www.ycombinator.com/companies/pluggy">YC&nbsp;S21</a>).</p></div>
 <figure>
-<img class="portrait" alt="Illustrated portrait of Gabriel Pan Gantes" src="/assets/portrait.png" width="640" height="640">
+<img class="portrait" alt="Illustrated portrait of Gabriel Pan Gantes" src="/assets/engraving.png" width="640" height="640">
 <canvas aria-hidden="true"></canvas>
 <button id="shape" hidden aria-label="Show the next shape"></button>
 <div class="controls" hidden><button id="pause" aria-label="Pause animation"></button><button id="next" aria-label="Next shape">01 / 05</button></div>
 </figure></div>
-<div class="tabs" hidden><button aria-pressed="true" aria-controls="projects">Projects</button><button aria-pressed="false" aria-controls="writing">Writing</button><button aria-pressed="false" aria-controls="snippets">Snippets</button></div>
+<div class="tabs" hidden><button aria-pressed="true" aria-controls="about">About me</button><button aria-pressed="false" aria-controls="projects">Projects</button><button aria-pressed="false" aria-controls="writing">Writing</button><button aria-pressed="false" aria-controls="snippets">Snippets</button></div>
+<section class="panel" id="about">
+<h2>About me</h2>
+<p>¡Hola! I’m Gabriel. Ask me the same question a few times and I’ll probably write a little program to answer it. That’s how we ended up with an owl in Slack that knows our API docs.</p>
+<p>I lead product and engineering at Pluggy, where we connect apps to banks across Brazil. Back home in Argentina, I built Peakly to help businesses send invoices and keep their books.</p>
+<div class="stories">
+<button id="shuffle" hidden aria-controls="story" aria-label="Show another story"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="16" r="1.6"/><circle cx="12" cy="12" r="1.6"/></svg>Another story</button>
+<div id="story" aria-live="polite" aria-atomic="true">
+<p>For the 2022 World Cup, I built <a href="https://github.com/Gabrielpanga/supaprode">a prediction pool</a>. Argentina took care of the rest. 🇦🇷</p>
+<p hidden>The owl’s name is <a href="/blog/supabase-openai-second-brain/">Morai</a>. You could ask it a question with <code>/morai ask</code> right inside Slack. 🦉</p>
+<p hidden>At Pluggy, we <a href="/blog/semantic-release-dotnet/">automated our .NET releases</a>. GitHub Actions got the repetitive part. I got to write the tutorial.</p>
+</div></div>
+</section>
 """
 
 projects = [

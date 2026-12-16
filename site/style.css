@@ -8,12 +8,12 @@
   box-sizing: border-box;
 }
 body {
-  background: #211b2b;
-  color: #fff1d8;
+  background: #0c3028;
+  color: #f9eed1;
   font:
     16px/1.5 Plex,
     sans-serif;
-  --ink: #ff9d69;
+  --ink: #eacd86;
 }
 body {
   width: min(87%, 840px);
@@ -82,12 +82,14 @@ p {
 }
 h1 {
   font:
-    normal clamp(60px, 7.1vw, 84px)/0.98 Georgia,
+    normal clamp(60px, 7.1vw, 84px)/0.92 Baskerville,
+    "Times New Roman",
     serif;
-  letter-spacing: -0.068em;
+  letter-spacing: -0.05em;
 }
 h1 i {
-  letter-spacing: -0.07em;
+  color: var(--ink);
+  letter-spacing: -0.055em;
 }
 .copy p {
   font-size: 18px;
@@ -123,7 +125,7 @@ canvas {
   right: 0;
   justify-content: center;
   gap: 8px;
-  color: #b9acc4;
+  color: #b0c9b6;
   font:
     11px Menlo,
     monospace;
@@ -149,12 +151,12 @@ canvas {
 }
 .tabs {
   gap: 26px;
-  border-bottom: 1px solid #514457;
+  border-bottom: 1px solid #486c5c;
 }
 .tabs button {
   position: relative;
   font-weight: 500;
-  color: #b9acc4;
+  color: #b0c9b6;
   padding: 12px 0;
 }
 .tabs button:after {
@@ -170,14 +172,14 @@ canvas {
   transition: transform 0.32s;
 }
 .tabs [aria-pressed="true"] {
-  color: #fff1d8;
+  color: #f9eed1;
 }
 .tabs [aria-pressed="true"]:after {
   transform: scaleX(1);
 }
 .row {
   gap: 16px;
-  border-bottom: 1px solid #423747;
+  border-bottom: 1px solid #39564a;
   min-height: 62px;
   transition: color 0.25s;
 }
@@ -188,12 +190,12 @@ canvas {
   letter-spacing: -0.03em;
 }
 .row small {
-  color: #c8bfd1;
+  color: #c6d8c9;
   font-size: 15px;
 }
 .arrow {
   margin-left: auto;
-  color: #c8bfd1;
+  color: #c6d8c9;
   font-size: 19px;
   transition: transform 0.24s;
 }
@@ -237,7 +239,7 @@ canvas {
 }
 footer {
   font-size: 13px;
-  color: #b9acc4;
+  color: #b0c9b6;
   margin-top: 26px;
 }
 footer span {
@@ -306,9 +308,7 @@ footer span {
     font-size: 16px;
     margin-top: 18px;
   }
-  p br {
-    display: none;
-  }
+
   figure {
     grid-area: 1/2;
     width: 107%;
@@ -397,7 +397,7 @@ figure.preview .portrait {
   transform: translate(-50%, -50%) scale(0.82);
 }
 canvas {
-  opacity: 0.67;
+  opacity: 0.54;
   transition: opacity 0.25s;
 }
 figure.preview canvas {
@@ -433,7 +433,7 @@ figure.preview canvas {
 .row time {
   margin-left: auto;
   font-size: 14px;
-  color: #b9acc4;
+  color: #b0c9b6;
 }
 .row small {
   display: block;
@@ -466,17 +466,17 @@ article p {
   margin: 1.3em 0;
 }
 article aside {
-  color: #c8bfd1;
+  color: #c6d8c9;
   font-size: 15px;
 }
 pre {
   overflow: auto;
-  background: #30273b;
+  background: #08251f;
   padding: 1em;
   border-radius: 8px;
 }
 code {
-  color: #ffc8ab;
+  color: #f3d7a1;
   font-size: 0.88em;
 }
 @media (max-width: 640px) {
@@ -492,5 +492,103 @@ code {
   .inner,
   article {
     margin-top: 32px;
+  }
+}
+
+.identity {
+  font: italic bold 25px Georgia;
+  letter-spacing: -0.05em;
+}
+.identity span {
+  font-size: 20px;
+}
+.row b {
+  font: normal 22px Georgia;
+  letter-spacing: -0.042em;
+}
+.tabs button {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tabs button[aria-pressed="true"] {
+  color: var(--ink);
+}
+.row {
+  border-bottom-style: dotted;
+}
+#about {
+  padding-top: 21px;
+  font-size: 17px;
+  line-height: 1.58;
+  color: #e4e9da;
+}
+#about > p {
+  max-width: 76ch;
+  margin-bottom: 13px;
+  text-wrap: pretty;
+}
+#about a:hover,
+.copy a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.stories {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  border-top: 1px dotted #486c5c;
+  margin-top: 21px;
+  padding: 16px 0;
+  border-bottom: 1px dotted #486c5c;
+  font-size: 15px;
+  min-height: 82px;
+}
+#shuffle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: none;
+  color: var(--ink);
+  font-weight: 500;
+  min-height: 38px;
+}
+#shuffle svg {
+  width: 23px;
+  fill: currentColor;
+  transform: rotate(-12deg);
+}
+#shuffle:hover svg {
+  transform: rotate(10deg);
+}
+#story {
+  color: #c6d8c9;
+}
+@media (max-width: 640px) {
+  .identity {
+    font-size: 20px;
+  }
+  .tabs {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .tabs button {
+    font-size: clamp(10px, 2.8vw, 12px);
+    letter-spacing: 0.045em;
+  }
+  .row b {
+    font-size: 18px;
+  }
+  #about {
+    font-size: 16px;
+    padding-top: 17px;
+  }
+  .stories {
+    flex-direction: column;
+    align-items: start;
+    gap: 3px;
+    padding: 8px 0 14px;
+    margin-top: 16px;
   }
 }
