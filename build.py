@@ -35,9 +35,9 @@ def page(path, title, body, description=bio, home=False):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{base}/assets/engraving.png">
+<meta property="og:image" content="{base}/assets/gabriel-color.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/engraving.png">
+<link rel="icon" href="/assets/gabriel-color.png">
 <link rel="stylesheet" href="/style.css">
 <script defer src="/clock.js"></script>
 </head>
@@ -57,7 +57,7 @@ hero = """<script defer src="/motion.js"></script>
 <div class="copy"><h1>Gabriel<br>Pan <i>Gantes</i></h1>
 <p>Software engineer from Buenos Aires.<br> Co-founder &amp; CTO at <a href="https://www.pluggy.ai/">Pluggy</a> (<a href="https://www.ycombinator.com/companies/pluggy">YC&nbsp;S21</a>).</p></div>
 <figure>
-<img class="portrait" alt="Illustrated portrait of Gabriel Pan Gantes" src="/assets/engraving.png" width="640" height="640">
+<img class="portrait" alt="Illustrated portrait of Gabriel Pan Gantes" src="/assets/gabriel-color.png" width="1254" height="1254">
 <canvas aria-hidden="true"></canvas>
 <button id="shape" hidden aria-label="Show the next shape"></button>
 <div class="controls" hidden><button id="pause" aria-label="Pause animation"></button><button id="next" aria-label="Next shape">01 / 05</button></div>
