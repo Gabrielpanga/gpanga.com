@@ -8,7 +8,7 @@ from pathlib import Path
 root = Path("site")
 base = "https://www.gpanga.com"
 name = "Gabriel Pan Gantes"
-bio = "Gabriel Pan Gantes, software engineer from Buenos Aires and co-founder and CTO of Pluggy. Projects, writing and code."
+bio = "Gabriel Pan Gantes, tech entrepreneur & angel investor. Tech Cofounder at Pluggy.ai (YC S21). Projects, writing and code."
 urls = []
 
 
@@ -55,7 +55,7 @@ def page(path, title, body, description=bio, home=False):
 hero = """<script defer src="/motion.js"></script>
 <div class="intro">
 <div class="copy"><h1>Gabriel<br>Pan <i>Gantes</i></h1>
-<p>Software engineer from Buenos Aires.<br> Co-founder &amp; CTO at <a href="https://www.pluggy.ai/">Pluggy</a> (<a href="https://www.ycombinator.com/companies/pluggy">YC&nbsp;S21</a>).</p></div>
+<p>Tech entrepreneur &amp; angel investor.<br> Tech Cofounder at <a href="https://www.pluggy.ai/">Pluggy.ai</a> (<a href="https://www.ycombinator.com/companies/pluggy">YC&nbsp;S21</a>).</p></div>
 <figure>
 <img class="portrait" alt="Illustrated portrait of Gabriel Pan Gantes" src="/assets/gabriel-color.png" width="1254" height="1254">
 <canvas aria-hidden="true"></canvas>
