@@ -65,14 +65,13 @@ hero = """<script defer src="/motion.js"></script>
 <div class="tabs" hidden><button aria-pressed="true" aria-controls="about">About me</button><button aria-pressed="false" aria-controls="projects">Projects</button><button aria-pressed="false" aria-controls="writing">Writing</button><button aria-pressed="false" aria-controls="snippets">Snippets</button></div>
 <section class="panel" id="about">
 <h2>About me</h2>
-<p>¡Hola! I’m Gabriel. Ask me the same question a few times and I’ll probably write a little program to answer it. That’s how we ended up with an owl in Slack that knows our API docs.</p>
+<p>¡Hola! I’m Gabriel. Ask me the same question a few times and I’ll probably write a little program to answer it. I even made <a href="/ask/">this site answer questions</a> about the things I’ve built.</p>
 <p>I lead product and engineering at Pluggy, where we connect apps to banks across Brazil. Back home in Argentina, I built Peakly to help businesses send invoices and keep their books.</p>
 <div class="stories">
 <button id="shuffle" hidden aria-controls="story" aria-label="Show another story"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="16" r="1.6"/><circle cx="12" cy="12" r="1.6"/></svg>Another story</button>
 <div id="story" aria-live="polite" aria-atomic="true">
-<p>For the 2022 World Cup, I built <a href="https://github.com/Gabrielpanga/supaprode">a prediction pool</a>. Argentina took care of the rest. 🇦🇷</p>
-<p hidden>The owl’s name is <a href="/blog/supabase-openai-second-brain/">Morai</a>. You could ask it a question with <code>/morai ask</code> right inside Slack. 🦉</p>
-<p hidden>At Pluggy, we <a href="/blog/semantic-release-dotnet/">automated our .NET releases</a>. GitHub Actions got the repetitive part. I got to write the tutorial.</p>
+<p><span class="era">PRE AI · 2022</span> I built <a href="https://github.com/Gabrielpanga/supaprode">a World Cup prediction pool</a> with Supabase. Argentina took care of the rest. 🇦🇷</p>
+<p hidden><span class="era">PRE AI · 2021</span> At Pluggy, we <a href="/blog/semantic-release-dotnet/">automated .NET releases</a>. A <code>fix:</code> commit could bump the version, write the release notes and publish to NuGet.</p>
 </div></div>
 </section>
 """
@@ -87,7 +86,7 @@ projects = [
     ("Cuidarnos", "Helping families find caregivers", "https://cuidarnos.com.ar/"),
     (
         "Supaprode",
-        "A World Cup prediction pool",
+        "A prediction pool for the 2022 World Cup",
         "https://github.com/Gabrielpanga/supaprode",
     ),
 ]
@@ -98,7 +97,8 @@ for project, summary, href in projects:
         if project != "Supaprode"
         else "⚽"
     )
-    work += f'<a class="row" href="{href}"><span class="logo {project}">{icon}</span><b>{project}</b><small>{summary}</small><span class="arrow" aria-hidden="true">↗</span></a>'
+    badge = '<span class="era">PRE AI</span> ' if project == "Supaprode" else ""
+    work += f'<a class="row" href="{href}"><span class="logo {project}">{icon}</span><b>{project}</b><small>{badge}{summary}</small><span class="arrow" aria-hidden="true">↗</span></a>'
 work += "</section>"
 lists = {}
 for folder, label in [("blog", "Writing"), ("snippets", "Snippets")]:
@@ -109,6 +109,12 @@ for folder, label in [("blog", "Writing"), ("snippets", "Snippets")]:
         title = info["title"]
         summary = info.get("description") or info["summary"]
         date = info.get("publishedAt", "")
+        year = info.get("exampleYear", date[:4])
+        archive_date = (
+            f"Code example from {year}"
+            if "exampleYear" in info
+            else date or "Code snippet"
+        )
         path = "/" + folder + "/" + source.stem + "/"
         body = re.sub(
             r"<Image\s+alt=\{.(.*?).\}\s+src=\{`(.*?)`\}[^>]+/>", r"![\1](\2)", body
@@ -120,13 +126,14 @@ for folder, label in [("blog", "Writing"), ("snippets", "Snippets")]:
             text=True,
         )
         html = "\n".join(line.rstrip() for line in html.splitlines())
-        intro = f'<a href="/{folder}/">← {label}</a><h1>{escape(title)}</h1><aside>Archive · {date or "Code snippet"} · Examples reflect the tools available when written.</aside>'
-        page(path, title, f"<article>{intro}{html}</article>", summary)
-        detail = (
-            f"<time>{date[:4]}</time>" if date else f"<small>{escape(summary)}</small>"
+        badge = (
+            f'<span class="era">{escape(info["era"])}</span> ' if "era" in info else ""
         )
+        intro = f'<a href="/{folder}/">← {label}</a><h1>{escape(title)}</h1><aside>{badge}Archive · {archive_date} · Examples reflect the tools available when written.</aside>'
+        page(path, title, f"<article>{intro}{html}</article>", summary)
+        detail = f"<time>{year}</time>" if date else f"<small>{escape(summary)}</small>"
         rows.append(
-            f'<a class="row" href="{path}"><span>{escape(title)}{detail if not date else ""}</span>{detail if date else ""}<span aria-hidden="true">→</span></a>'
+            f'<a class="row" href="{path}"><span>{badge}{escape(title)}{detail if not date else ""}</span>{detail if date else ""}<span aria-hidden="true">→</span></a>'
         )
     lists[folder] = "".join(rows)
     page(
@@ -141,6 +148,12 @@ page(
     hero
     + f'{work}<section class="panel" id="writing"><h2>Writing</h2>{lists["blog"]}</section><section class="panel" id="snippets"><h2>Snippets</h2>{lists["snippets"]}</section>',
     home=True,
+)
+page(
+    "/ask/",
+    "Ask this site",
+    Path("data/ask.html").read_text(),
+    "Find answers about Gabriel’s projects, articles and code snippets, with links to the sources.",
 )
 page(
     "/404",

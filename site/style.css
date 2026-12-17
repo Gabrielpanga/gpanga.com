@@ -592,3 +592,91 @@ code {
     margin-top: 16px;
   }
 }
+.era {
+  display: inline-block;
+  vertical-align: 0.12em;
+  white-space: nowrap;
+  color: #eacd86;
+  font:
+    600 11px/1.55 Plex,
+    sans-serif;
+  letter-spacing: 0.075em;
+  padding: 0 6px;
+  border: 1px solid #eacd8670;
+  border-radius: 4px;
+  margin-right: 5px;
+}
+.ask h2 {
+  font:
+    normal 25px/1.2 Georgia,
+    serif;
+  margin: 0 0 8px;
+}
+.ask p {
+  color: #e4e9da;
+  line-height: 1.55;
+}
+.ask section {
+  padding: 22px 0;
+  border-top: 1px dotted #486c5c;
+}
+.ask section a,
+.ask button {
+  color: var(--ink);
+}
+.ask section a {
+  display: inline-block;
+  margin: 8px 16px 0 0;
+}
+.ask a:hover,
+.ask button:hover {
+  text-decoration: underline;
+}
+#search {
+  margin: 28px 0 12px;
+}
+.query,
+.suggest,
+.ask .bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.query {
+  margin: 7px 0 14px;
+}
+.query input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+  background: #09251e;
+  border: 1px solid #678879;
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+.query input::placeholder {
+  color: #b0c9b6;
+}
+.query button {
+  padding: 10px 16px;
+  background: var(--ink);
+  color: #0c3028;
+  border-radius: 6px;
+}
+.suggest {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.suggest button {
+  padding: 5px 10px;
+  border: 1px solid #486c5c;
+  border-radius: 20px;
+  font-size: 14px;
+}
+.ask .bar {
+  justify-content: space-between;
+  font-size: 14px;
+  color: #b0c9b6;
+  margin-top: 28px;
+}

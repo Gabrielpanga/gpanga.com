@@ -1,7 +1,7 @@
 ---
 title: "How to create your company's second brain using supabase's pgvector?"
 publishedAt: "2023-10-10"
-summary: "Create a your team's second brain using Supabase's Vector and Open AI. Chat with it directly from slack or discord, and get answers for your questions using the tools you already use."
+summary: "How to index Markdown documents with pgvector and retrieve relevant passages to answer questions about public documentation."
 image: "/static/images/supabase-openai-second-brain/banner.png"
 ---
 
@@ -57,7 +57,7 @@ export abstract class BaseEmbeddingSource {
 }
 ```
 
-In this case, connecting to [Readme.com](http://Readme.com) allowed my team at [Pluggy](https://www.pluggy.ai) to access the information of our API Documentation, API Definitions, Changelog and all our Guides that help our customers understand how to use and consume our Data API. Mapping each type of document from Readme's API to markdown files ready for import.
+For example, a [ReadMe](https://readme.com/) source can pull public API definitions, guides and changelog entries and convert them to Markdown before indexing.
 
 ```jsx
 static async getAll(): Promise<ReadmeComEmbeddingSource[]> {
@@ -133,39 +133,10 @@ After all integrations are created and configured, the vector storage is filled 
 
 The documents are processed on pages, with checksums to avoid refreshing the data and regenerating embeddings on each run. Each page contains multiple sections that are stored in small pieces to get accurate content without too many tokens.
 
-<Image
-  alt={"Import result"}
-  src={`/static/images/supabase-openai-second-brain/table.png`}
-  width={530}
-  height={316}
-/>
+### Try it with public content
 
-This can already be used through the built-in interface, to get responses for team's questions, 
+[Ask this site](/ask/) is a small, browser-only demo. Try asking how to automate a .NET release. It matches your question to a short, curated answer and links to the original write-up. The demo uses keyword matching, so it runs without an API key or a vector database.
 
-<Image
-  alt={"Reviewing template"}
-  src={`/static/images/supabase-openai-second-brain/web.png`}
-  width={530}
-  height={316}
-/>
+For a larger collection, you can use the vector search approach above to find relevant sections. Keep the source URL with each section so readers can check the answer.
 
-Since this project provides an endpoint for vector searches it can easily be connected to incoming Slack messages from team members or your users. 
-
-I've created a handler for *Slack* that you can connect using *[Slash Commands](https://api.slack.com/interactivity/slash-commands)* to the deployed project url `https://your-project.com/api/slack/bot`
-
-As an example, I connected this chatbot (a wise owl called “*Morai*”), that will help the team with their questions using slack commands like `/morai ask What is a connector?`
-
-<Image
-  alt={"Chatting with the bot"}
-  src={`/static/images/supabase-openai-second-brain/chat.png`}
-  width={630}
-  height={300}
-/>
-
-### Closing thoughts
-
-The motivation of this post was to expose the idea of creating a **Team's Second Brain** plugged into the tools that are used on a daily basis, and synchronised automatically to pull the most updated context. Using *Supabase Vector* to store embeddings makes it simple for any developer team or startup to create their own instance and connect their modules. 
-
-If you liked this project, **please star the [repository](https://github.com/Gabrielpanga/nextjs-openai-doc-search)** and if there is any integration that you would like to see feel **free to create an issue** or just do it. 
-
-I will actively maintain this project since we are already using it at my company!
+The [original doc search example](https://github.com/Gabrielpanga/nextjs-openai-doc-search) is archived.

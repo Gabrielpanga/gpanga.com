@@ -1,0 +1,64 @@
+<div class="inner ask">
+<a href="/">← Back to Gabriel’s site</a>
+<h1>Ask this site</h1>
+<p>Search short answers about my projects and code. Each one links to a public source. Your question stays in this browser.</p>
+<div id="search" hidden>
+<label for="question">What are you curious about?</label>
+<div class="query"><input id="question" type="search" maxlength="180" placeholder="How do you automate .NET releases?" autocomplete="off" spellcheck="false"><button id="find">Ask →</button></div>
+<div class="suggest"><button>World Cup</button><button>Pre AI</button><button>API docs</button><button>Who is Gabriel?</button></div>
+<div class="bar"><span id="status" role="status"></span><button id="reset" hidden>Show all</button></div>
+</div>
+<div id="answers">
+<section data-terms="gabriel pan gantes gpanga about bio quien sos founder engineer buenos aires argentina pluggy cto fintech brazil brasil yc ycombinator">
+<h2>Who is Gabriel?</h2>
+<p>I’m a software engineer from Buenos Aires and the co-founder and CTO of Pluggy (YC S21). I lead product and engineering. We help developers connect apps to financial institutions in Brazil.</p>
+<a href="https://www.ycombinator.com/companies/pluggy">Pluggy at Y Combinator ↗</a>
+</section>
+<section data-terms="supaprode prode qatar mundial futbol football soccer world cup pool prediction predictions 2022 argentina supabase preai">
+<h2>What did you build for the World Cup?</h2>
+<p><span class="era">PRE AI · 2022</span> I built Supaprode so people could predict match results together at work. Supabase handled sign-in and storage.</p>
+<a href="https://github.com/Gabrielpanga/supaprode">Supaprode on GitHub ↗</a>
+</section>
+<section data-terms="dotnet net sdk sdks release releases semantic nuget versioning publish publicar automatizar automation automate automated github actions pipeline ci cd 2021 preai">
+<h2>How did you automate .NET releases?</h2>
+<p><span class="era">PRE AI · 2021</span> GitHub Actions ran semantic-release. It read the commit messages, picked a version, tagged it and generated release notes. The pipeline then published the package to NuGet.</p>
+<a href="/blog/semantic-release-dotnet/">Read the walkthrough →</a>
+<a href="https://github.com/Gabrielpanga/dotnet-nuget-example/releases">Release history ↗</a>
+</section>
+<section data-terms="pgvector supabase embeddings vector search docs documentation documentos api chatbot slack second brain rag chat buscar busqueda ai 2023">
+<h2>How can I search API docs with pgvector?</h2>
+<p>Split the public docs into sections and store an embedding for each section. Embed the question and retrieve the closest sections. Keep their URLs so readers can check the source.</p>
+<a href="/blog/supabase-openai-second-brain/">Read the pgvector article →</a>
+</section>
+<section data-terms="peakly invoice invoices accounting billing erp facturacion facturas contabilidad argentina">
+<h2>What is Peakly?</h2>
+<p>I built Peakly to help businesses in Argentina send invoices and keep their books.</p>
+<a href="https://peakly.ar/">Visit Peakly ↗</a>
+</section>
+<section data-terms="cuidarnos care caregivers cuidadores familias argentina">
+<h2>What is Cuidarnos?</h2><p>It’s a marketplace where families in Argentina can find caregivers.</p>
+<a href="https://cuidarnos.com.ar/">Visit Cuidarnos ↗</a>
+</section>
+<section data-terms="auth0 redis cache caching upstash tokens token m2m">
+<h2>How do you cache Auth0 tokens?</h2>
+<p>In a serverless app, a shared Redis cache lets functions reuse a machine-to-machine token until shortly before it expires.</p>
+<a href="/snippets/upstash-cache/">See the Auth0 snippet →</a>
+</section>
+<section data-terms="doppler secrets github actions secretos ci">
+<h2>How do you load secrets in GitHub Actions?</h2>
+<p>The example uses the Doppler CLI to load configuration for the selected environment during the workflow.</p>
+<a href="/snippets/doppler/">See the Doppler snippet →</a>
+</section>
+<section data-terms="vercel serverless stack sst aws domain dns dominio api">
+<h2>How do you connect an SST API to a Vercel domain?</h2>
+<p>The example sets up a certificate, deploys the API on AWS and points the Vercel DNS record at the new endpoint.</p>
+<a href="/snippets/sst-api-vercel/">See the SST snippet →</a>
+</section>
+<section data-terms="vercel analytics upstash tinybird kafka events analiticas">
+<h2>How did you track server-side events?</h2>
+<p>The example sends Vercel request events through Upstash Kafka to Tinybird for analysis.</p>
+<a href="/snippets/vercel-2-tinybird/">See the analytics snippet →</a>
+</section>
+</div>
+</div>
+<script defer src="/ask.js"></script>

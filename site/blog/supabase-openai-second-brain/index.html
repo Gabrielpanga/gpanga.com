@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to create your company&#x27;s second brain using supabase&#x27;s pgvector? · Gabriel Pan Gantes</title>
-<meta name="description" content="Create a your team&#x27;s second brain using Supabase&#x27;s Vector and Open AI. Chat with it directly from slack or discord, and get answers for your questions using the tools you already use.">
+<meta name="description" content="How to index Markdown documents with pgvector and retrieve relevant passages to answer questions about public documentation.">
 <link rel="canonical" href="https://www.gpanga.com/blog/supabase-openai-second-brain/">
 <meta property="og:title" content="How to create your company&#x27;s second brain using supabase&#x27;s pgvector? · Gabriel Pan Gantes">
-<meta property="og:description" content="Create a your team&#x27;s second brain using Supabase&#x27;s Vector and Open AI. Chat with it directly from slack or discord, and get answers for your questions using the tools you already use.">
+<meta property="og:description" content="How to index Markdown documents with pgvector and retrieve relevant passages to answer questions about public documentation.">
 <meta property="og:url" content="https://www.gpanga.com/blog/supabase-openai-second-brain/">
 <meta property="og:image" content="https://www.gpanga.com/assets/gabriel-color.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -101,13 +101,9 @@ document that its being generated, and how to <code>load</code> and to
 
   abstract getAll(): Promise&lt;BaseEmbeddingSource[]&gt;
 }</code></pre>
-<p>In this case, connecting to <a
-href="http://Readme.com">Readme.com</a> allowed my team at <a
-href="https://www.pluggy.ai">Pluggy</a> to access the information of our
-API Documentation, API Definitions, Changelog and all our Guides that
-help our customers understand how to use and consume our Data API.
-Mapping each type of document from Readme's API to markdown files ready
-for import.</p>
+<p>For example, a <a href="https://readme.com/">ReadMe</a> source can
+pull public API definitions, guides and changelog entries and convert
+them to Markdown before indexing.</p>
 <pre class="jsx"><code>static async getAll(): Promise&lt;ReadmeComEmbeddingSource[]&gt; {
     const readmeComApi = new ReadmeComApi()
     const [changelogs, parentPages] = await Promise.all([
@@ -182,36 +178,17 @@ href="https://upstash.com/docs/qstash/features/schedules">Upstash</a>.</p>
 refreshing the data and regenerating embeddings on each run. Each page
 contains multiple sections that are stored in small pieces to get
 accurate content without too many tokens.</p>
-<p><img src="/static/images/supabase-openai-second-brain/table.png"
-alt="Import result" /></p>
-<p>This can already be used through the built-in interface, to get
-responses for team's questions,</p>
-<p><img src="/static/images/supabase-openai-second-brain/web.png"
-alt="Reviewing template" /></p>
-<p>Since this project provides an endpoint for vector searches it can
-easily be connected to incoming Slack messages from team members or your
-users.</p>
-<p>I've created a handler for <em>Slack</em> that you can connect using
-<em><a href="https://api.slack.com/interactivity/slash-commands">Slash
-Commands</a></em> to the deployed project url
-<code>https://your-project.com/api/slack/bot</code></p>
-<p>As an example, I connected this chatbot (a wise owl called
-“<em>Morai</em>”), that will help the team with their questions using
-slack commands like <code>/morai ask What is a connector?</code></p>
-<p><img src="/static/images/supabase-openai-second-brain/chat.png"
-alt="Chatting with the bot" /></p>
-<h3 id="closing-thoughts">Closing thoughts</h3>
-<p>The motivation of this post was to expose the idea of creating a
-<strong>Team's Second Brain</strong> plugged into the tools that are
-used on a daily basis, and synchronised automatically to pull the most
-updated context. Using <em>Supabase Vector</em> to store embeddings
-makes it simple for any developer team or startup to create their own
-instance and connect their modules.</p>
-<p>If you liked this project, <strong>please star the <a
-href="https://github.com/Gabrielpanga/nextjs-openai-doc-search">repository</a></strong>
-and if there is any integration that you would like to see feel
-<strong>free to create an issue</strong> or just do it.</p>
-<p>I will actively maintain this project since we are already using it
-at my company!</p></article></main>
+<h3 id="try-it-with-public-content">Try it with public content</h3>
+<p><a href="/ask/">Ask this site</a> is a small, browser-only demo. Try
+asking how to automate a .NET release. It matches your question to a
+short, curated answer and links to the original write-up. The demo uses
+keyword matching, so it runs without an API key or a vector
+database.</p>
+<p>For a larger collection, you can use the vector search approach above
+to find relevant sections. Keep the source URL with each section so
+readers can check the answer.</p>
+<p>The <a
+href="https://github.com/Gabrielpanga/nextjs-openai-doc-search">original
+doc search example</a> is archived.</p></article></main>
 <footer><span>Buenos Aires · <span id="clock"></span> ART</span><a href="https://www.linkedin.com/in/gabrielpangantes">Get in touch ↗</a></footer>
 </body></html>
