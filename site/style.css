@@ -25,8 +25,7 @@ footer,
 nav,
 .tabs,
 .row,
-.identity,
-.controls {
+.identity {
   display: flex;
   align-items: center;
 }
@@ -104,50 +103,13 @@ figure {
   margin: 0;
   position: relative;
   aspect-ratio: 1;
+  overflow: hidden;
 }
 canvas {
   width: 100%;
   height: 100%;
   position: absolute;
   display: block;
-}
-#shape {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  border-radius: 50%;
-  cursor: pointer;
-}
-.controls {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  justify-content: center;
-  gap: 8px;
-  color: #b0c9b6;
-  font:
-    11px Menlo,
-    monospace;
-}
-.controls button {
-  height: 30px;
-  min-width: 30px;
-  display: grid;
-  place-items: center;
-}
-.controls svg {
-  width: 13px;
-  fill: currentColor;
-}
-#next {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-#next:after {
-  content: "→";
-  font: 17px Plex;
 }
 .tabs {
   gap: 26px;
@@ -313,15 +275,7 @@ footer span {
     grid-area: 1/2;
     width: 107%;
     margin-left: -3%;
-    margin-top: -12px;
-  }
-  .controls {
-    bottom: -8px;
-    gap: 0;
-    font-size: 10px;
-  }
-  .controls button {
-    height: 29px;
+    margin-top: 0;
   }
   #projects .row {
     display: grid;
@@ -382,30 +336,25 @@ footer span {
 .portrait {
   position: absolute;
   left: 50%;
-  top: 44%;
+  top: 50%;
   width: 75%;
   height: auto;
   transform: translate(-50%, -50%);
   z-index: 1;
-  pointer-events: none;
-  transition:
-    opacity 0.24s ease,
-    transform 0.4s ease;
-}
-figure.preview .portrait {
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.82);
 }
 canvas {
   opacity: 0.54;
-  transition: opacity 0.25s;
+  pointer-events: none;
 }
-figure.preview canvas {
-  opacity: 1;
+@media (prefers-reduced-motion: no-preference) {
+  canvas {
+    animation: halo 48s linear infinite;
+  }
 }
-#shape {
-  inset: 0 0 12%;
-  height: 88%;
+@keyframes halo {
+  to {
+    transform: rotate(1turn);
+  }
 }
 .Peakly {
   background: #cbebdc;
@@ -417,12 +366,6 @@ figure.preview canvas {
 }
 .logo {
   font-size: 23px;
-}
-.controls {
-  bottom: -4px;
-}
-.controls button {
-  min-height: 36px;
 }
 .row > span:last-child {
   margin-left: auto;
@@ -480,12 +423,6 @@ code {
   font-size: 0.88em;
 }
 @media (max-width: 640px) {
-  .portrait {
-    top: 42.5%;
-  }
-  .controls {
-    bottom: -10px;
-  }
   .copy p {
     font-size: 16px;
   }

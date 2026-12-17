@@ -59,8 +59,6 @@ hero = """<script defer src="/motion.js"></script>
 <figure>
 <img class="portrait" alt="Illustrated portrait of Gabriel Pan Gantes" src="/assets/gabriel-color.png" width="1254" height="1254">
 <canvas aria-hidden="true"></canvas>
-<button id="shape" hidden aria-label="Show the next shape"></button>
-<div class="controls" hidden><button id="pause" aria-label="Pause animation"></button><button id="next" aria-label="Next shape">01 / 05</button></div>
 </figure></div>
 <div class="tabs" hidden><button aria-pressed="true" aria-controls="about">About me</button><button aria-pressed="false" aria-controls="projects">Projects</button><button aria-pressed="false" aria-controls="writing">Writing</button><button aria-pressed="false" aria-controls="snippets">Snippets</button></div>
 <section class="panel" id="about">
