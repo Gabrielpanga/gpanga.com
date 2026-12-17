@@ -68,7 +68,8 @@ hero = """<script defer src="/motion.js"></script>
 <div class="stories">
 <button id="shuffle" hidden aria-controls="story" aria-label="Show another story"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="16" r="1.6"/><circle cx="12" cy="12" r="1.6"/></svg>Another story</button>
 <div id="story" aria-live="polite" aria-atomic="true">
-<p><span class="era">PRE AI · 2022</span> I built <a href="https://github.com/Gabrielpanga/supaprode">a World Cup prediction pool</a> with Supabase. Argentina took care of the rest. 🇦🇷</p>
+<p>🏆 I built <a href="https://github.com/Gabrielpanga/supa0sql">Supa0SQL</a> so you could ask a question in plain English and get a chart. It won <a href="https://supabase.com/blog/launch-week-7-hackathon-winners#most-technically-impressive">Most technically impressive</a> at Supabase’s 2023 Launch Week 7 Hackathon.</p>
+<p hidden><span class="era">PRE AI · 2022</span> I built <a href="https://github.com/Gabrielpanga/supaprode">a World Cup prediction pool</a> with Supabase. Argentina took care of the rest. 🇦🇷</p>
 <p hidden><span class="era">PRE AI · 2021</span> At Pluggy, we <a href="/blog/semantic-release-dotnet/">automated .NET releases</a>. A <code>fix:</code> commit could bump the version, write the release notes and publish to NuGet.</p>
 </div></div>
 </section>
@@ -81,6 +82,11 @@ projects = [
         "Invoicing and accounting for Argentine businesses",
         "https://peakly.ar/",
     ),
+    (
+        "Supa0SQL",
+        "Supabase Hackathon winner · Most technically impressive",
+        "https://supabase.com/blog/launch-week-7-hackathon-winners#most-technically-impressive",
+    ),
     ("Cuidarnos", "Helping families find caregivers", "https://cuidarnos.com.ar/"),
     (
         "Supaprode",
@@ -90,10 +96,8 @@ projects = [
 ]
 work = '<section class="panel" id="projects"><h2>Projects</h2>'
 for project, summary, href in projects:
-    icon = (
-        f'<img alt="" src="/assets/{project.lower()}.svg">'
-        if project != "Supaprode"
-        else "⚽"
+    icon = {"Supaprode": "⚽", "Supa0SQL": "🏆"}.get(
+        project, f'<img alt="" src="/assets/{project.lower()}.svg">'
     )
     badge = '<span class="era">PRE AI</span> ' if project == "Supaprode" else ""
     work += f'<a class="row" href="{href}"><span class="logo {project}">{icon}</span><b>{project}</b><small>{badge}{summary}</small><span class="arrow" aria-hidden="true">↗</span></a>'
