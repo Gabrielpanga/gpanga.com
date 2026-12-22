@@ -617,3 +617,24 @@ code {
   color: #b0c9b6;
   margin-top: 28px;
 }
+
+body.home {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-bottom: 0;
+  overflow-x: clip;
+}
+.coast {
+  width: 100vw;
+  height: clamp(150px, 17vw, 310px);
+  margin: auto 0 0 calc(50% - 50vw);
+  box-sizing: content-box;
+  padding-top: 5px;
+  opacity: 0.64;
+}
+@media (max-width: 680px) {
+  .coast {
+    height: 30vw;
+  }
+}

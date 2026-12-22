@@ -23,6 +23,7 @@ def page(path, title, body, description=bio, home=False):
         else path[1:] + "/index.html" if path != "/404" else "404.html"
     )
     file.parent.mkdir(exist_ok=True, parents=True)
+    coast = '<img class="coast" src="/assets/coast.svg" alt="Vicente López and El Masnou">' if home else ""
     file.write_text(
         f"""<!doctype html>
 <html lang="en">
@@ -41,12 +42,12 @@ def page(path, title, body, description=bio, home=False):
 <link rel="stylesheet" href="/style.css">
 <script defer src="/clock.js"></script>
 </head>
-<body>
+<body{' class="home"' if home else ''}>
 <a class="skip" href="#main">Skip to content</a>
 <header><a class="identity" href="/" aria-label="Home">gpanga<span>✳</span></a>
 <nav aria-label="Social links"><a href="https://github.com/Gabrielpanga">GitHub</a><a href="https://www.linkedin.com/in/gabrielpangantes">LinkedIn</a><a href="https://x.com/gpangantes">X ↗</a></nav></header>
 <main id="main">{body}</main>
-<footer><span>Buenos Aires · <span id="clock"></span> ART</span><a href="https://www.linkedin.com/in/gabrielpangantes">Get in touch ↗</a></footer>
+<footer><span>Buenos Aires · <span id="clock"></span> ART</span><a href="https://www.linkedin.com/in/gabrielpangantes">Get in touch ↗</a></footer>{coast}
 </body></html>
 """
     )
