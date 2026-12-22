@@ -23,6 +23,7 @@ def page(path, title, body, description=bio, home=False):
         else path[1:] + "/index.html" if path != "/404" else "404.html"
     )
     file.parent.mkdir(exist_ok=True, parents=True)
+    ask_link = '<a href="/ask/">Ask this site</a>' if home else ""
     coast = '<img class="coast" src="/assets/coast.svg" alt="Vicente López and El Masnou">' if home else ""
     file.write_text(
         f"""<!doctype html>
@@ -47,7 +48,7 @@ def page(path, title, body, description=bio, home=False):
 <header><a class="identity" href="/" aria-label="Home">gpanga<span>✳</span></a>
 <nav aria-label="Social links"><a href="https://github.com/Gabrielpanga">GitHub</a><a href="https://www.linkedin.com/in/gabrielpangantes">LinkedIn</a><a href="https://x.com/gpangantes">X ↗</a></nav></header>
 <main id="main">{body}</main>
-<footer><span>Buenos Aires · <span id="clock"></span> ART</span><a href="https://www.linkedin.com/in/gabrielpangantes">Get in touch ↗</a></footer>{coast}
+<footer><span>Buenos Aires · <span id="clock"></span> ART</span>{ask_link}<a href="https://www.linkedin.com/in/gabrielpangantes">Get in touch ↗</a></footer>{coast}
 </body></html>
 """
     )
@@ -64,14 +65,14 @@ hero = """<script defer src="/motion.js"></script>
 <div class="tabs" hidden><button aria-pressed="true" aria-controls="about">About me</button><button aria-pressed="false" aria-controls="projects">Projects</button><button aria-pressed="false" aria-controls="writing">Writing</button><button aria-pressed="false" aria-controls="snippets">Snippets</button></div>
 <section class="panel" id="about">
 <h2>About me</h2>
-<p>¡Hola! I’m Gabriel. Ask me the same question a few times and I’ll probably write a little program to answer it. I even made <a href="/ask/">this site answer questions</a> about the things I’ve built.</p>
-<p>I lead product and engineering at Pluggy, where we connect apps to banks across Brazil. Back home in Argentina, I built Peakly to help businesses send invoices and keep their books.</p>
+<p>¡Hola! I’m Gabriel, from Buenos Aires. I lead product and engineering at <a href="https://www.pluggy.ai/">Pluggy</a> in Brazil. I also work on <a href="https://peakly.ar/">Peakly</a>, invoicing and accounting software for businesses in Argentina.</p>
+<p>If you scroll down, that’s Vicente López on the left and El Masnou on the right. I skipped a bit of the Atlantic :)</p>
 <div class="stories">
 <button id="shuffle" hidden aria-controls="story" aria-label="Show another story"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="16" r="1.6"/><circle cx="12" cy="12" r="1.6"/></svg>Another story</button>
 <div id="story" aria-live="polite" aria-atomic="true">
-<p>🏆 I built <a href="https://github.com/Gabrielpanga/supa0sql">Supa0SQL</a> so you could ask a question in plain English and get a chart. It won <a href="https://supabase.com/blog/launch-week-7-hackathon-winners#most-technically-impressive">Most technically impressive</a> at Supabase’s 2023 Launch Week 7 Hackathon.</p>
-<p hidden><span class="era">PRE AI · 2022</span> I built <a href="https://github.com/Gabrielpanga/supaprode">a World Cup prediction pool</a> with Supabase. Argentina took care of the rest. 🇦🇷</p>
-<p hidden><span class="era">PRE AI · 2021</span> At Pluggy, we <a href="/blog/semantic-release-dotnet/">automated .NET releases</a>. A <code>fix:</code> commit could bump the version, write the release notes and publish to NuGet.</p>
+<p>🏆 In 2023 I entered a Supabase hackathon with <a href="https://github.com/Gabrielpanga/supa0sql">Supa0SQL</a>. You’d ask something like “How much did we sell each month?” and get a chart back. I won <a href="https://supabase.com/blog/launch-week-7-hackathon-winners#most-technically-impressive">Most technically impressive</a>.</p>
+<p hidden><span class="era">PRE AI · 2022</span> I made a <a href="https://github.com/Gabrielpanga/supaprode">prode</a> for the office. We’d each guess the score of every World Cup match. Anyone get that final right? 🇦🇷</p>
+<p hidden><span class="era">PRE AI · 2021</span> At Pluggy we <a href="/blog/semantic-release-dotnet/">automated .NET releases</a>. If we merged a commit starting with <code>fix:</code>, GitHub Actions published a patch to NuGet.</p>
 </div></div>
 </section>
 """
