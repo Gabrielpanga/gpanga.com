@@ -24,7 +24,7 @@ def page(path, title, body, description=bio, home=False):
     )
     file.parent.mkdir(exist_ok=True, parents=True)
     ask_link = '<a href="/ask/">Ask this site</a>' if home else ""
-    coast = '<img class="coast" src="/assets/coast.svg" alt="Vicente López and El Masnou">' if home else ""
+    coast = '<img class="coast" src="/assets/coast.svg" alt="Vicente López, Argentina, on the left and El Masnou, Catalonia, on the right">' if home else ""
     file.write_text(
         f"""<!doctype html>
 <html lang="en">
@@ -66,7 +66,6 @@ hero = """<script defer src="/motion.js"></script>
 <section class="panel" id="about">
 <h2>About me</h2>
 <p>¡Hola! I’m Gabriel, from Buenos Aires. I cofounded <a href="https://www.pluggy.ai/">Pluggy</a> in Brazil, where I lead product and engineering. I also work on <a href="https://peakly.ar/">Peakly</a>, invoicing and accounting software for businesses in Argentina.</p>
-<p>If you scroll down, that’s Vicente López on the left and El Masnou on the right. I skipped a bit of the Atlantic :)</p>
 <div class="stories">
 <button id="shuffle" hidden aria-controls="story" aria-label="Show another story"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="16" r="1.6"/><circle cx="12" cy="12" r="1.6"/></svg>Another story</button>
 <div id="story" aria-live="polite" aria-atomic="true">
